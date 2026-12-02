@@ -7,14 +7,15 @@ DebugOff();
 var shuffleSequence = seq("setcounter",
 						//  "begin",
                           "consent",
-                          "IDentry",
+                          "language_background",
                           "instructions",
                           "startpractice",
                           sepWith("sep", seq("practice")),
                           "starter",
                           sepWith("sep", rshuffle(startsWith("exp"), startsWith("fill"))),
                     //      "further-information",
-             			     "sendresults",
+                          "student_id",
+                          "sendresults",
                       "completion",
                 );
 
@@ -82,6 +83,11 @@ var items = [
     
     ["consent", "Form", {
         html: {include: "consent.html"}
+    }],
+
+    ["language_background", "Form", {
+        html: {include: "language-background.html"},
+        unansweredRadioValue: "skipped"
     }],
 
     ["instructions", "Message", {
@@ -274,29 +280,19 @@ var items = [
 
 
 //["further-information", "Form", { html: { include: "further-information.html" } } ],
-    ["completion", "Form", {continueMessage: null, html: { include: "completion.html" } } ]
+    ["student_id", "Form", {
+        html: {include: "uniqname.html"},
+        continueMessage: "Submit responses",
+        validators: {
+            um_uniqname: function (value) {
+                if (/[\s@]/.test(value)) {
+                    return "Enter only your U-M uniqname, without spaces or @umich.edu.";
+                }
+            }
+        },
+        obligatoryErrorGenerator: function () { return "Enter your U-M uniqname to submit."; }
+    }],
 
+    ["completion", "Form", {continueMessage: null, html: { include: "completion.html" } } ]
 // leave this bracket - it closes the items section
 ];
-
-newTrial("IDentry",
-    newVar("partID").global(),
-
-    newText("instr", "Please enter your Prolific ID:").print(),
-
-    newHtml(
-        "partpage",
-        "<input type='text' id='partID' name='participant ID' min='1' max='120'>"
-    ).print(),
-
-    newButton("Next").print().wait(
-        getVar("partID")
-            .set(v => $("#partID").val())
-            .testNot.is('')
-    )
-);
-
-Header(
-    newVar("partID").global()
-)
-.log("partID", getVar("partID"));
