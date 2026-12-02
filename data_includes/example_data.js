@@ -7,6 +7,7 @@ DebugOff();
 var shuffleSequence = seq("setcounter",
 						//  "begin",
                           "consent",
+                          "student_id",
                           "language_background",
                           "instructions",
                           "startpractice",
@@ -14,7 +15,6 @@ var shuffleSequence = seq("setcounter",
                           "starter",
                           sepWith("sep", rshuffle(startsWith("exp"), startsWith("fill"))),
                     //      "further-information",
-                          "student_id",
                           "sendresults",
                       "completion",
                 );
@@ -282,7 +282,7 @@ var items = [
 //["further-information", "Form", { html: { include: "further-information.html" } } ],
     ["student_id", "Form", {
         html: {include: "uniqname.html"},
-        continueMessage: "Submit responses",
+        continueMessage: "Continue",
         validators: {
             um_uniqname: function (value) {
                 if (/[\s@]/.test(value)) {
@@ -290,7 +290,7 @@ var items = [
                 }
             }
         },
-        obligatoryErrorGenerator: function () { return "Enter your U-M uniqname to submit."; }
+        obligatoryErrorGenerator: function () { return "Enter your U-M uniqname to continue."; }
     }],
 
     ["completion", "Form", {continueMessage: null, html: { include: "completion.html" } } ]
